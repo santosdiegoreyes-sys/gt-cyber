@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gt-cyber"
+version = "0.1.0"
+description = "Lightweight Python library and CLI for cyber threat intelligence and indicator validation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Diego Santos", email = "santosdiegoreyes@gmail.com" }]
+keywords = ["cybersecurity", "threat-intelligence", "IOC", "indicators", "security"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "mypy>=1.10", "pytest>=8.0", "ruff>=0.5", "twine>=5.1"]
+
+[project.scripts]
+gt-cyber = "gt_cyber_intel.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/santosdiegoreyes-sys/gt-cyber"
+Repository = "https://github.com/santosdiegoreyes-sys/gt-cyber"
+Issues = "https://github.com/santosdiegoreyes-sys/gt-cyber/issues"
+Changelog = "https://github.com/santosdiegoreyes-sys/gt-cyber/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gt_cyber_intel = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+mypy_path = "src"
